@@ -1355,6 +1355,15 @@ or adds to a Define document, so it is logged here as DL-13 requires.
   B13b, fit verdict, tests, tripwire, "Checkpoint"), feasibility paragraph, SOQ-35, §2 "Stand-in
   pause", Production Shape item 7, rule 11, §4 environment variables, EC-R4, CR-030, CR-032,
   CR-033, "Decisions in force" (DL-52, new DL-54). Root `CLAUDE.md` Tier 1 line.
+- **Update (2026-12-18, MVP close-out, at the operator's instruction).** The drop order above was used:
+  **B6 (the light visual pass) and B13b (Retry) are dropped for this course, and kept as accepted gaps.**
+  The entry is otherwise kept as it was recorded. Retry stays the stub from B2: it changes nothing and
+  says "Retry is not built yet" (`backend/services/runs.py`, `retry_run`; SEC-009, accepted). A failed
+  run ends `FAILED` and the page offers only "Start a new review from Filing rules" (item 5 above,
+  CR-033). T-RETRY-1 to T-RETRY-3 were never written (no file under `tests/` or `backend/` names them).
+  A shared stylesheet exists (`backend/web/static/site.css`) and the pages are styled, but no file
+  records that the B6 pass itself was done, so it is not claimed. Nothing here changes a rule, a
+  setting or a test. B13a is kept and built.
 
 ---
 
@@ -1766,6 +1775,16 @@ or adds to a Define document, so it is logged here as DL-13 requires.
   `SPEND_ACTIVITY=tuning`, or through a changed starter) is **not yet recorded** in any merged file.
   Whether to spend the 6 evaluation calls left (68 of 74; a run takes up to 21) or stop here is the
   operator's (`qa.md` F-8). Nothing is claimed beyond what is listed here.
+- **Update (2026-12-18, MVP close-out, the operator's account; not checked against a file).** The
+  "still open" paragraph above is kept as the record of 2026-12-06. **How the tuning run was started:**
+  by hand through the local web UI, on a detached worktree at commit `4124327` (extractor prompt
+  `cbf2c737b7e556c1`), with `AGENTS_MODE=real SPEND_ACTIVITY=tuning` and
+  `uvicorn backend.main:create_app --factory --port 8000`, signed in as the specialist, the demo-rule
+  box unticked; abandoned at G1 after Stage A, then graded offline on a backup copy of `data/app.db`
+  with `backend.evaluation RUN-20261206-6 --stage a`. So it did not use a changed starter, and no
+  handoff to change the starter was needed. **The 6 evaluation calls left (68 of 74):** the operator
+  **stops here and leaves them unspent**. EC-001, EC-002 and EC-004 stand as known limits for this
+  cycle (`qa.md` F-8 to F-10).
 
 ### DL-66 · A CSRF token is required before any hosted use with real mode, a model key or real data; a stand-in-only deploy with mock data and no key may run without it
 
@@ -1997,3 +2016,4 @@ or adds to a Define document, so it is logged here as DL-13 requires.
 - 2026-12-06 · persona `system-arch` (at the operator's instruction; final docs update) · action `update` · recorded the final state of `main` in the log: an Update note on DL-63 (review routing is a designed next step and an accepted gap, Future Work F-20; the decision itself is unchanged), an Outcome note on DL-65 (`RUN-20261206-6`: EC-001 3 of 6, EC-002 10 of 12, the role check flagged `OBL-04`, `05` and `06`; one run, not a cycle; how it was started is not yet recorded) and an Update note on DL-66 (the stand-in-only deploy was made: no key and no CrewAI on the host, a start-up guard, the `Secure` cookie, security headers; the application still has no refusal of its own, so `DEPLOY_MODE` and CR-031 stay parked). No new decision was taken: every figure is copied from `qa.md`, `evals.md`, `deploy.md`, `security.md` and `handoffs.md`, none re-measured. Docs only: no code, no test, no prompt, no eval change, no database opened, no model call. `AAMAD_TARGET_RUNTIME=crewai`.
 - 2026-12-11 · persona `system-arch` (at the operator's instruction; H-124 from `@ux.designer`) · action `update` · new DL-67: a failed H-115 role check at G1 asks for "who files" as a silent source does, so the model's role text never reaches a GP (not yet built, H-126 to `@backend.eng`); a fact ID in the judge's reasoning (C-4) is an accepted known limit. Docs only; no code, no prompt, no model call
 - 2026-12-11 · persona `system-arch` (at the operator's instruction; H-131 from `@backend.eng`) · action `update` · new DL-68: the crew sets no `max_rpm` (adapter deviation D7, accepted by the operator), because the limit could never trigger and each `kickoff` left 2 to 3 timer threads running (H-128). Not yet built (`@backend.eng`, under H-128). Docs only; no code, no prompt, no model call
+- 2026-12-18 · persona `system-arch` (at the operator's instruction; MVP close-out) · action `update` · **Two Update notes, no new DL number.** DL-54: B6 and B13b dropped for this course, accepted gaps (the operator's answer, not a new design decision). DL-65: how the tuning run was started (the operator's account) and the 6 calls left stay unspent. Docs only; `AAMAD_TARGET_RUNTIME=crewai`, `AGENTS_MODE=stand_in`; no code, no test, no prompt, no eval change, no database opened, no model call. Read first: `backend/services/runs.py` (`retry_run` is still a stub) and a search of `tests/` and `backend/` for `T-RETRY` (none). The tuning-run account was not checked against a file. `docs/architecture-decisions-summary.html` is frozen and not touched. No `--no-verify`.
