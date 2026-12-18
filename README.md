@@ -487,5 +487,5 @@ Two paths are **git-ignored** and never committed: `reference/` (private source 
 ## Licence and notices
 
 This project is built on the AAMAD framework, which is licensed under Apache 2.0. Third-party material
-bundled with the framework is listed in [`NOTICES`](NOTICES). A licence for this project's own content
-has not been chosen yet.
+bundled with the framework is listed in [`NOTICES`](NOTICES). This project's own content is released
+under the MIT licence.
