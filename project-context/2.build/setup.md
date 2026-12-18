@@ -484,30 +484,42 @@ repo's `CLAUDE.md` but not your auto-memory for the main folder.
   #107, and `@project.mgr` brought the status parts up to date, H-058.)
 - No diagram was needed.
 
-## Hand-off: what is next for each downstream agent
+## Hand-off: state at MVP close (2026-12-18)
 
-*Refreshed 2026-12-04 and 2026-12-06 (`@project.mgr`), replacing the snapshot of 2026-11-19 to 2026-11-23. Merged on
-`main`: B1 with CI, B2, B3 (stand-in and real mode, step 7b), B4, B5, B7, B12, B13a, **the spike** and
-**B8, the evaluation runner** (H-097: trace export, run starter with scripted G1 to G3, void rule,
-the `I-1` and injection copy cases; H-099 keeps an evaluation run off the live calendar).
-**Real calls so far:** 58 trace lines labelled `spike` (6 in `data/spike.db`, 52 in `data/app.db` from three
-real reviews through the web app on 2026-11-23 and 24; the third published a 22-entry calendar, see
-`spike-report.md`). **The rehearsal run is done** (DL-62, `RUN-20261206-1`, 2026-12-06: completed and
-published, 18 `rehearsal` trace lines, US$0.048, no failure, review time about 7 minutes; to be recorded
-by `@qa.eng`, H-111). **`T-MAP-1` passes** (checked 2026-12-06 on `main`: 13 of 13 in `tests/tier2/test_party_lookup.py`, and the grader's no-match test, 37 of 37 in `test_evaluation_stage_a.py`; no model call). **Evaluation run 1 (`RUN-20261206-2`, commit `e87bb29`) was stopped by our own script at G1:** the extractor wrote "not stated in source" for who files on OBL-01, the service asked for a filing party and the script sent none. `ABANDONED` at `AT_G1`, not `FAILED`, so EC-R8 does not void it; 11 real calls, US$0.0268. **The operator chose to fix the script, raise the evaluation cap from 63 to 74 and run three fresh runs on the new commit (2026-12-06); run 1 is kept in the report but is not one of the three.** The script fix is merged (#276, `@qa.eng`), the cap constant is merged (#278, H-113 to `@backend.eng`), and DL-64 records the decision (#277, merged; H-114 to `@system.arch` is still open for the other 63s in the SAD). **The baseline cycle has run on `955965e` (2026-12-06):** `RUN-20261206-3`, `-4` and `-5`, all `COMPLETED` at G3 with the planted row off, 19 real calls each (57 in all), none off the pinned setting, US$0.1276 for the three (checked read-only against `data/app.db`). With run 1 the evaluation count is **68 of 74** calls and US$0.1545. `@qa.eng`'s grading of the cycle is merged (#283, and #286 for EC-007); the results are in `evals.md` and `qa.md` and are not summarised here. **The prepaid balance is recorded: US$13.98** (EC-R10 point 4; see the Operator row). The verifier bake-off (DL-26) is dropped by
-DL-55: not run and not owed. **Next, per the Build card:** B9 (the cycle has run and QA's grading is merged, #283 and #286; the operator reads it and decides what tuning if any, EC-R10 point 3) → B13b → B6 → B10. Drop order: B6 and Tier 2, then B12, then B13b;
-never T-MAP-1. The live list of open requests is `project-context/handoffs.md`.*
+*Replaces the "what is next" table last refreshed on 2026-12-06 (`@project.mgr`, operator's request, MVP close-out). Every line is
+read from the files named; nothing was re-run and no model was called. The live list of open requests is
+`project-context/handoffs.md`: its "Open" section is empty (#355, 2026-12-14).*
 
-| Agent | Next |
+**What is built and merged on `main`.** B1 with CI, B2, B3 (stand-in and real mode), B4, B5, B7, B12, B13a, the spike, B8 (the
+evaluation runner) and B9 (the baseline evaluation cycle, plus one tuning run under DL-65). The rehearsal run (DL-62, `RUN-20261206-1`) is
+done, review time about 7 minutes. One **stand-in-only hosted copy** is live (DL-66; `3.deliver/deploy.md`, SAD §5). The security
+assessment is written and all six fix-now findings are closed (`security.md`). The user guide is in `3.deliver/user-guide.md`. DL-67
+(a failed role check asks for "who files") and DL-68 (no `max_rpm`) are built.
+
+**Known limits, as recorded** (not new findings): the baseline missed EC-001, EC-002 and EC-004 on the 3-of-3 rule, and the one tuning run
+moved EC-001 to 3 of 6 (`qa.md` F-8 to F-10, `evals.md` section 6; the tuning run is not a cycle). Retry (B13b) is still a stub that
+changes nothing (`backend/services/runs.py`, `retry_run`; SEC-009 and DL-54 accept this).
+
+**No record found, so not claimed either way.** Each needs the operator's word before any file says built, dropped or done:
+
+| Item | What the files show | Who can settle it |
+|---|---|---|
+| B6, the light visual pass | A shared stylesheet exists (`backend/web/static/site.css`) and the pages are styled, but no file says B6 was closed or dropped | Operator, then `@frontend.eng` |
+| B10 acceptance pass and accessibility check | `security.md` Open Question 7 and `qa.md` still call them open; no outcome is recorded | Operator |
+| Spend the 6 evaluation calls left, or stop (`qa.md` F-8) | Recorded as the operator's decision, still open | Operator |
+| How the DL-65 tuning run was started | "Not yet recorded" in `sad.md` section 9 and `decision-log.md` | Operator (only you know) |
+
+| Agent | State |
 |---|---|
-| Operator | **The rehearsal run (DL-62) is done:** `RUN-20261206-1` on 2026-12-06, 18 real calls (limit 25), US$0.048, no failure, demo rule refused then rejected, review time about 7 minutes (EC-011, under 30). Its one run is used: a second `rehearsal` run needs a new recorded decision; the `demo` label keeps its one run for the final demo. **The EC-R5 match rules are written** (2026-12-06, `evals.md` section 4). **`T-MAP-1` passes** (2026-12-06). **The baseline cycle has run** (2026-12-06, commit `955965e`): `RUN-20261206-3`, `-4`, `-5`, 19 calls each, US$0.1276; 68 of 74 evaluation calls used including run 1 (stopped by a script defect, kept in the report, not one of the three). **Prepaid balance (EC-R10 point 4): US$13.98**, as the operator reported it on 2026-12-06, after the cycle had run (it was not said whether the figure was read before or after the runs). The rule asks for this check **before** the cycle: a balance covering three runs at the hard stop plus the demo, at least US$12.50. It was not recorded before, so this is a record made after the fact, not a check made in order. It is above US$12.50 whichever way it was read (the cycle cost US$0.1545 including run 1). The rule also asks that the balance appear in the evaluation report, which is `@qa.eng`'s. A second cycle, or any model-facing change after this one, needs a recorded decision from you (EC-R10 point 3). Still yours to decide: whether a call off the pinned reasoning setting counts as a failure (it has not arisen, H-079), and the PRD's open questions. `.env` keeps `AGENTS_MODE=stand_in`; do not delete `data/spike.db` |
-| `@backend.eng` | **H-113** (open): the evaluation cap constant is now 74 (#278); move H-113 to Done with its outcome. Nothing else changes. Nothing open from B3 or B8. H-086 (`--tally` and the pre-flight line) is fixed in `272c99c`: move it to Done. Later: **B13b** Retry, if time allows |
-| `@frontend.eng` | Nothing open on snapshots (all baselines recorded, including the 11 evaluation ones, H-110). H-061: move H-048 and H-027 to Done (both already carry a Done outcome). Later: **B6** light visual pass (dropped first) |
-| `@qa.eng` | The scripted G1 fix is merged (#276: `"not known"` when the extractor wrote "not stated in source" and the table has no party). H-097, H-098, H-111 and H-112 are done. Next: **B9**, one evaluation cycle with the operator, the three fresh runs have run (`RUN-20261206-3`, `-4`, `-5`); the grading is merged (#283, #286). Add the operator's prepaid balance (US$13.98, reported 2026-12-06) to the evaluation report (EC-R10 point 4). Keep run 1's report (`RUN-20261206-2`) in full, labelled "stopped by a script defect, a different commit, not counted among the three" (EC-R1a). Parked, not scheduled: the three-run comparison (EC-R1) |
-| `@ux.designer` | **H-063** (open): record whether specialist pages at 360 px are a requirement or a courtesy, and sign-in first when narrow (S-33, S-34). Otherwise answers questions from `ux.md` and reviews the pages again after B6 |
-| `@system.arch` | DL-64 is merged (#277). **H-114** is still open: change the other mentions of 63 in the SAD (EC-R10 point 2, EC-R8 points 3 and 6, failure reason 10, the cost table, and DL-59) and fix DL-64's sentence "the code still enforces 63"; the list is in the note under H-114 (#281). Fill in its Outcome. Six entries carry a Done outcome but sit under "Open": H-040, H-066, H-076, H-078, H-079 and H-081: move them to Done. **H-085** (open): name `spike-report.md` in the SAD Audit. Checks the drop order if the clock forces a drop |
-| `@project.mgr` | Keep this table and the README current as blocks merge. H-082 and H-002 are closed (2026-12-04) |
-| `@security.eng`, `@devops.eng`, `@integration.eng` | **B10** only (acceptance pass, security checklist, rehearsal, final run instructions). The README run instructions already exist (PR #107). Nothing before the evaluation cycle |
+| Operator | The four decisions in the table above. The licence line in the README ("not yet chosen") is also yours |
+| `@backend.eng` | Nothing open. Retry (B13b) is not built; see above |
+| `@frontend.eng` | Nothing open on snapshots (all baselines recorded, H-110). B6 status: see above |
+| `@qa.eng` | Nothing open in `handoffs.md`. F-8 to F-10 await the operator's decision |
+| `@system.arch` | Nothing open in `handoffs.md`. The "not yet recorded" lines in `sad.md` section 9 await the operator's answers |
+| `@ux.designer` | Nothing open in `handoffs.md`. EC-018 is met for the stand-in path; the one real-mode finding (C-1) was answered by DL-67, with no later re-check recorded (H-127 declined, 2026-12-14) |
+| `@security.eng`, `@devops.eng` | Nothing open. SEC-006 and the reason-length limit in SEC-011 are recorded as open limits (`security.md`) |
+| `@integration.eng` | No separate step was needed: the pages call the services directly |
+| `@project.mgr` | This file and the README, brought to this state in the MVP close-out pull requests |
 
 ## Sources
 
@@ -670,3 +682,4 @@ Not read or used: Future Work, Appendix A, git tag `sad-full-design`.
 - 2026-12-06 · persona `project-mgr` · action `document-setup` (operator request) · `AAMAD_TARGET_RUNTIME=crewai` · wording only: recorded that the baseline evaluation cycle has run on `955965e` (`RUN-20261206-3`, `-4`, `-5`; all `COMPLETED`; 19 calls each; none off the pinned setting; US$0.1276 for the three, US$0.1545 with run 1; 68 of 74 calls), checked read-only against `data/app.db`. **The operator's prepaid balance is not recorded:** no figure was given (the message held the placeholder "US$<your figure>"), so none was written. EC-R10 point 4 asks for it before the cycle; it will be added with its real date when sent. Corrected a leftover fragment in the Operator row. PR #283 (QA's grading) was open and was not read. Updated the Operator, `@qa.eng` and `@system.arch` rows (H-113 and H-114 are still open on `main`). No code. No model call by this persona.
 - 2026-12-06 · persona `project-mgr` · action `document-setup` (operator request) · `AAMAD_TARGET_RUNTIME=crewai` · wording only: recorded the operator's prepaid balance, **US$13.98** (reported 2026-12-06, "openai balance"), against the US$12.50 line in EC-R10 point 4. It was given after the cycle ran and the message did not say whether it was read before or after the runs, so it is written as a record after the fact, not as the check the rule asks for before the cycle. Corrected "#283 open" to merged (#283, #286; their results are not summarised here). Asked `@qa.eng`, in the table row, to add the balance to the evaluation report. No code. No model call by this persona.
 - 2026-12-06 · persona `devops-eng` · action `sync-docs` (operator approved) · `AAMAD_TARGET_RUNTIME=crewai` · wording only: the CI install sentence now names the lock file and the `host-build` job. Nothing else changed.
+- 2026-12-18 · persona `project-mgr` (operator's request, MVP close-out) · action `document-setup` · `AAMAD_TARGET_RUNTIME=crewai` · wording only, this file only. Replaced the "Hand-off: what is next" section (last refreshed 2026-12-06; it still named H-113, H-114, H-085 and H-063 as open, and "Next: B9") with a short "state at MVP close". Facts read from `handoffs.md`, `qa.md`, `evals.md`, `security.md`, `deploy.md`, `sad.md` section 5 and 9, and `backend/services/runs.py` (`retry_run` is still a stub). **Not decided here:** B6, the B10 acceptance and accessibility checks, the 6 calls left and how the tuning run started; each is listed as "no record found" for the operator. Other sections of this file (for example "What is not done in this block") are left as they were, and say so themselves. No code, test or config changed; no model call. No `--no-verify`.
