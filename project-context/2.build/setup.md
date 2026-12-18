@@ -496,27 +496,35 @@ done, review time about 7 minutes. One **stand-in-only hosted copy** is live (DL
 assessment is written and all six fix-now findings are closed (`security.md`). The user guide is in `3.deliver/user-guide.md`. DL-67
 (a failed role check asks for "who files") and DL-68 (no `max_rpm`) are built.
 
-**Known limits, as recorded** (not new findings): the baseline missed EC-001, EC-002 and EC-004 on the 3-of-3 rule, and the one tuning run
-moved EC-001 to 3 of 6 (`qa.md` F-8 to F-10, `evals.md` section 6; the tuning run is not a cycle). Retry (B13b) is still a stub that
-changes nothing (`backend/services/runs.py`, `retry_run`; SEC-009 and DL-54 accept this).
+**Known limits, as recorded.** The baseline missed EC-001, EC-002 and EC-004 on the 3-of-3 rule, and the one tuning run moved EC-001 to 3
+of 6 (`qa.md` F-8 to F-10, `evals.md` section 6; the tuning run is not a cycle). **The operator accepted all three misses as known limits
+for this cycle and left the 6 evaluation calls unspent (2026-12-18).** Retry (B13b) is still a stub that changes nothing
+(`backend/services/runs.py`, `retry_run`; SEC-009 and DL-54 accept this).
 
-**No record found, so not claimed either way.** Each needs the operator's word before any file says built, dropped or done:
+**Operator decisions of 2026-12-18**, recorded here first. The files named in the last column still carry the old wording and are brought
+into line in their own pull requests; until those merge, this section is the newer word.
 
-| Item | What the files show | Who can settle it |
+| Item | Decision | Still to update |
 |---|---|---|
-| B6, the light visual pass | A shared stylesheet exists (`backend/web/static/site.css`) and the pages are styled, but no file says B6 was closed or dropped | Operator, then `@frontend.eng` |
-| B10 acceptance pass and accessibility check | `security.md` Open Question 7 and `qa.md` still call them open; no outcome is recorded | Operator |
-| Spend the 6 evaluation calls left, or stop (`qa.md` F-8) | Recorded as the operator's decision, still open | Operator |
-| How the DL-65 tuning run was started | "Not yet recorded" in `sad.md` section 9 and `decision-log.md` | Operator (only you know) |
+| B6, the light visual pass | **Dropped for this course, an accepted gap.** A shared stylesheet exists (`backend/web/static/site.css`) and the pages are styled; the pass itself is not claimed | `sad.md` (note under DL-54), `frontend.md` |
+| B13b, Retry | **Dropped for this course, an accepted gap.** The stub stays | `sad.md` (note under DL-54) |
+| EC-001 (F-8), EC-002 (F-9), EC-004 (F-10) | **Accepted as known limits for this cycle.** The 6 evaluation calls left (68 of 74 used) stay unspent | `qa.md`, `evals.md` |
+| Finding C-1, EC-018 in real mode | **Accepted as a known limit** | `ux-review.md` |
+| How the DL-65 tuning run was started | The operator's account: started **by hand through the local web UI**, on a detached worktree at commit `4124327` (extractor prompt `cbf2c737b7e556c1`), with `AGENTS_MODE=real SPEND_ACTIVITY=tuning .venv/bin/python -m uvicorn backend.main:create_app --factory --port 8000`, signed in as the specialist, the demo-rule box unticked. **Abandoned at G1 after Stage A** ("tuning run, Stage A only"), then graded offline on a backup copy of `data/app.db` with `backend.evaluation RUN-20261206-6 --stage a`. So it was started by hand, not through a changed starter | `sad.md` section 9, `decision-log.md` (DL-65), `evals.md` |
+| README licence | **MIT**, one line in the README (#358). No `LICENSE` file yet | none (a `LICENSE` file is the operator's call) |
+
+**Still no record, so not claimed either way:** the **B10 acceptance pass and the accessibility check**. `security.md` Open Question 7 and
+`qa.md` still call them open, and no outcome is recorded. Only the operator can say whether they were done, dropped, or not done and accepted
+as a gap.
 
 | Agent | State |
 |---|---|
-| Operator | The four decisions in the table above. The licence line in the README ("not yet chosen") is also yours |
-| `@backend.eng` | Nothing open. Retry (B13b) is not built; see above |
-| `@frontend.eng` | Nothing open on snapshots (all baselines recorded, H-110). B6 status: see above |
-| `@qa.eng` | Nothing open in `handoffs.md`. F-8 to F-10 await the operator's decision |
-| `@system.arch` | Nothing open in `handoffs.md`. The "not yet recorded" lines in `sad.md` section 9 await the operator's answers |
-| `@ux.designer` | Nothing open in `handoffs.md`. EC-018 is met for the stand-in path; the one real-mode finding (C-1) was answered by DL-67, with no later re-check recorded (H-127 declined, 2026-12-14) |
+| Operator | The B10 acceptance pass and accessibility check (above). Whether to add a `LICENSE` file |
+| `@backend.eng` | Nothing open. Retry (B13b) is dropped; the stub stays |
+| `@frontend.eng` | Nothing open on snapshots (all baselines recorded, H-110). B6 is dropped |
+| `@qa.eng` | Nothing open in `handoffs.md`. `qa.md` and `evals.md` still call F-8 to F-10 open; the operator has accepted them (above) |
+| `@system.arch` | Nothing open in `handoffs.md`. `sad.md` section 9 and DL-65 still say how the tuning run started is "not yet recorded"; the operator's account is above |
+| `@ux.designer` | Nothing open in `handoffs.md`. EC-018 is met for the stand-in path; C-1 (real mode) is accepted as a known limit (above; H-127 declined, 2026-12-14) |
 | `@security.eng`, `@devops.eng` | Nothing open. SEC-006 and the reason-length limit in SEC-011 are recorded as open limits (`security.md`) |
 | `@integration.eng` | No separate step was needed: the pages call the services directly |
 | `@project.mgr` | This file and the README, brought to this state in the MVP close-out pull requests |
@@ -684,3 +692,4 @@ Not read or used: Future Work, Appendix A, git tag `sad-full-design`.
 - 2026-12-06 · persona `devops-eng` · action `sync-docs` (operator approved) · `AAMAD_TARGET_RUNTIME=crewai` · wording only: the CI install sentence now names the lock file and the `host-build` job. Nothing else changed.
 - 2026-12-18 · persona `project-mgr` (operator's request, MVP close-out) · action `document-setup` · `AAMAD_TARGET_RUNTIME=crewai` · wording only, this file only. Replaced the "Hand-off: what is next" section (last refreshed 2026-12-06; it still named H-113, H-114, H-085 and H-063 as open, and "Next: B9") with a short "state at MVP close". Facts read from `handoffs.md`, `qa.md`, `evals.md`, `security.md`, `deploy.md`, `sad.md` section 5 and 9, and `backend/services/runs.py` (`retry_run` is still a stub). **Not decided here:** B6, the B10 acceptance and accessibility checks, the 6 calls left and how the tuning run started; each is listed as "no record found" for the operator. Other sections of this file (for example "What is not done in this block") are left as they were, and say so themselves. No code, test or config changed; no model call. No `--no-verify`.
 - 2026-12-18 · persona `project-mgr` (operator's request, MVP close-out) · action `document-setup` · `AAMAD_TARGET_RUNTIME=crewai` · wording only. `README.md` brought to the state at MVP close: the status note, the persona status table, and "What happens next" (now "Where the project stands"); `US-001 to US-015` corrected to `US-016` (17 files in `user-stories/`); `user-guide.md` added to the file tree. Facts taken from `qa.md`, `evals.md`, `security.md`, `deploy.md` and the operator's answers of 2026-12-18 (misses kept as known limits, the 6 calls left unspent, Retry and the light visual pass dropped). The "possible next release" line is the operator's stated intent, not a decision. Persona rows were read from each persona's own files, not confirmed with the personas. The MIT line is #358, not repeated here. No code, test or config changed; no model call. No `--no-verify`.
+- 2026-12-18 · persona `project-mgr` (operator's request, MVP close-out) · action `document-setup` · `AAMAD_TARGET_RUNTIME=crewai` · wording only, this file only. Replaced the "No record found" table in the hand-off section with the operator's answers of 2026-12-18, as the operator gave them in chat: B6 and B13b dropped (accepted gaps); EC-001, EC-002 and EC-004 accepted as known limits with the 6 calls left unspent; C-1 accepted; how the DL-65 tuning run was started (by hand, local web UI, detached worktree at `4124327`); README licence MIT (#358). Nothing was re-run and no database was opened; the tuning-run account is the operator's word, not checked against a file. **Still open:** the B10 acceptance pass and accessibility check (no answer given). `sad.md`, `decision-log.md`, `qa.md`, `evals.md`, `frontend.md` and `ux-review.md` still carry the old wording; each is the owner's file and has its own pull request. No code, test or config changed; no model call. No `--no-verify`.
