@@ -40,9 +40,11 @@ Release 2 uses real versions of what the mock text already cites, for the same f
 | `SRC-RBELAW` | Law of 13 January 2019 establishing a Register of Beneficial Owners | Official journal (Legilux) | French | Not checked yet | As for the 2010 law |
 | `SRC-VATLAW` | Law of 12 February 1979 on value added tax | Official journal (Legilux) | French | Not checked yet | As for the 2010 law |
 
-Two mock sources have no direct real counterpart and need a decision (see "Open questions"):
-`SRC-CNMV` (a Spanish regulator, in Spanish) and `SRC-PRACT` (a fictional practitioner guide, used in
-the MVP to plant a conflict for the verifier).
+**Dropped (decided 2026-12-18).** Two mock sources have no real counterpart and are not carried into
+Release 2: `SRC-CNMV` (a Spanish regulator, in Spanish) and `SRC-PRACT` (a fictional practitioner
+guide). This has two consequences. The planted conflict that `SRC-PRACT` gave the verifier, and the
+"unsure" Spanish filing that `SRC-CNMV` gave Gate 2, will not appear in a real-text run unless the real
+documents produce their own. Both behaviours stay tested by the MVP's mock run, which is kept.
 
 **Storage (decided).** The repository holds only the official links and a small download script. The
 documents are downloaded onto the operator's computer into a git-ignored folder, and a fingerprint of
@@ -53,8 +55,9 @@ publisher's terms say, and it matches the rule that the repository is public.
 are unofficial. So **the agents quote the French official text, and the reviewer sees an English
 translation beside each quote.** The French quote is what the quote check proves and what the
 answer key holds. The English translation is a reading aid only: it is labelled as unofficial,
-nothing is checked against it, and no decision rests on it alone. Where the translation comes from is
-an open question below.
+nothing is checked against it, and no decision rests on it alone. **The translation is made by the
+model** (decided 2026-12-18) and labelled "Unofficial translation, made by AI". Published law-firm
+translations are not used: they cannot be republished.
 
 ## In and out of Release 2
 
@@ -95,8 +98,6 @@ is fixed before any model run so the score cannot be tuned to the result.
 
 | Question | Options | Needed by |
 |---|---|---|
-| Where does the English translation beside each French quote come from? | Made by the model and labelled "unofficial translation"; written by the operator; published law-firm translations (cannot be republished, so not for the repository or a public demo) | Before the SAD edit |
-| What replaces `SRC-CNMV` and `SRC-PRACT`? | Drop both; keep them as mock alongside the real text; find real equivalents | Before the answer key |
 | How many expected obligations should the new answer key hold? | Keep the MVP's 5 + 1 decoy; let the real text decide | Before the answer key |
 | Which part of the 2010 law is in scope? | Part II and the general provisions only; the whole law | Architect |
 | How is the CSSF circular handled, given the consent clause? | Download for private use only (decided storage); also ask the CSSF for consent | Before any demo outside the operator's computer |
@@ -144,3 +145,6 @@ is fixed before any model run so the score cannot be tuned to the result.
   decisions: real text, same framework, about 5 days, links and a download script)
 - 2026-12-18 · persona `product-mgr` · action `update` · language decided by the operator: French
   official quotes, English translation beside each as an unofficial reading aid
+- 2026-12-18 · persona `product-mgr` · action `update` · operator decisions: the English translation is
+  made by the model and labelled; `SRC-CNMV` and `SRC-PRACT` dropped (their verifier-conflict and
+  "unsure" behaviours stay tested by the MVP mock run)
