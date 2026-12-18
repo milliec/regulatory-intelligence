@@ -19,17 +19,18 @@ approves them, and ordinary code turns them into a fund's compliance calendar.
 - **Eval focus:** the judge's applicability verdicts (OBL-04 must be "unsure", never "applies"), plus
   gate-bypass refusals.
 
-> **Status: Build phase.** Define is done (requirements, user stories, mock data, architecture and
-> interaction design). **A clickable stand-in app runs locally**: the seven pages, the gates, the
-> date code and the planted demo row work end to end on stand-in agents (fixed test outputs), and
-> the first end-to-end green path passes in the automated tests. **Real AI models have now been
+> **Status: the MVP is built.** Define is done (requirements, user stories, mock data, architecture and
+> interaction design). **A clickable app runs locally and as the hosted copy above**: the seven pages,
+> the gates, the date code and the planted demo row work end to end on stand-in agents (fixed test
+> outputs), and the end-to-end green path passes in the automated tests. **Real AI models have been
 > called**: three real reviews ran through the web app (23 and 24 Nov), and the third went the whole
 > way to a published 22-entry calendar matching the answer key's count. **A baseline evaluation cycle
-> (three real runs) and one tuning run have now been done.** The tuning run is not part of the cycle.
-> The results are recorded in [`qa.md`](project-context/2.build/qa.md): most criteria passed, and
-> **three missed** the 3-of-3 rule (EC-001, EC-002 and EC-004), which are recorded there as known
-> misses. `qa.md` also lists what was not tested. Stand-in agents stay the default.
-> See [Getting started](#getting-started) and the
+> (three real runs) and one tuning run have been done.** The tuning run is not part of the cycle.
+> The results are recorded in [`qa.md`](project-context/2.build/qa.md) and
+> [`evals.md`](project-context/2.build/evals.md): most criteria passed, and **three missed** the
+> 3-of-3 rule (EC-001, EC-002 and EC-004). They are kept as known limits, and the 6 evaluation calls
+> left in the budget were not spent. Retry and the light visual pass were dropped as accepted gaps.
+> Stand-in agents stay the default. See [Getting started](#getting-started) and the
 > [spike report](project-context/2.build/spike-report.md), section 12.
 >
 > This is a six-week capstone project. All data is mock and the fund is fictional. Nothing here is
@@ -194,12 +195,12 @@ the work and hand over through written documents in `project-context/`. Persona 
 | 1. Define | `@system.arch` | Architecture (SAD): pattern, agent roster, estimate | ✅ Done (SAD complete for the MVP; Build-week records only) |
 | 1. Define | `@ux.designer` | Interaction design and visual direction (`ux.md`) | ✅ Done (`ux.md` and the style note; edits on request) |
 | 2. Build | `@project.mgr` | Project scaffold and environment | ✅ Done (setup, git hooks, CI recorded in `setup.md`); keeps the plan and README current |
-| 2. Build | `@frontend.eng` | Specialist and GP web surfaces | 🟡 Pages and calendar views built; closing checks and the visual snapshot refresh wait for the operator |
-| 2. Build | `@backend.eng` | Agents, gates, date code, storage | 🟡 Stand-in path built and the first green path passes; real agents (CrewAI, one retry, a trace line per request) are built; the spike runner is built for all three steps (extractor, verifier, judge); the operator has made real calls, including three real reviews through the web app (23 and 24 Nov), the third of which published a 22-entry calendar; the verifier bake-off is dropped (DL-55: not run, not owed; the verifier stays `gpt-5.6-terra`) and its tools stay built as optional future work (steps in [`setup.md`](project-context/2.build/setup.md), "Run the spike's first real call" and "Run the verifier and judge calls") |
-| 2. Build | `@integration.eng` | Connecting frontend and backend | Not started (no separate step so far: the pages call the services directly) |
-| 2. Build | `@qa.eng` | Tests and evaluation against the answer key | 🟡 Answer-key tests and the green path co-owned; `qa.md` written; the evaluation runner is built and tested against a fake model service (Stage A and Stage B graders, run starter with scripted gates, trace export, void rule, the `I-1` and injection cases); the evaluation cycle with real models has not been run |
-| 2. Build | `@security.eng` | Security review before delivery | Not started (the final acceptance block, B10) |
-| 3. Deliver | `@devops.eng` | Run instructions and user guide | 🟡 Run instructions are in [Getting started](#getting-started); the rest is not started |
+| 2. Build | `@frontend.eng` | Specialist and GP web surfaces | ✅ Done: the seven pages and the calendar views are built, and the visual snapshots are recorded. The light visual pass was dropped (accepted gap) |
+| 2. Build | `@backend.eng` | Agents, gates, date code, storage | ✅ Done: the stand-in path and the real agents (CrewAI, one retry after a timeout or server error, a trace line per request) are built, and the operator has made real calls, including three real reviews through the web app. Retry of a failed review was dropped (accepted gap). The verifier bake-off is dropped (DL-55: not run, not owed; the verifier stays `gpt-5.6-terra`) and its tools stay built as optional future work (steps in [`setup.md`](project-context/2.build/setup.md), "Run the spike's first real call" and "Run the verifier and judge calls") |
+| 2. Build | `@integration.eng` | Connecting frontend and backend | ➖ Not needed: the pages call the services directly |
+| 2. Build | `@qa.eng` | Tests and evaluation against the answer key | ✅ Done: answer-key tests and the green path, and the evaluation runner (Stage A and Stage B graders, run starter with scripted gates, trace export, void rule, the `I-1` and injection cases). The baseline cycle and one tuning run are recorded in [`qa.md`](project-context/2.build/qa.md) and [`evals.md`](project-context/2.build/evals.md); EC-001, EC-002 and EC-004 are kept as known limits |
+| 2. Build | `@security.eng` | Security review before delivery | ✅ Security assessment written ([`security.md`](project-context/2.build/security.md)): no critical or high finding, all six "fix-now" findings closed, the accepted gaps listed |
+| 3. Deliver | `@devops.eng` | Run instructions and user guide | ✅ Done: run instructions in [Getting started](#getting-started), the hosted stand-in copy ([`deploy.md`](project-context/3.deliver/deploy.md)) and the [user guide](project-context/3.deliver/user-guide.md) |
 
 ## Getting started
 
@@ -409,11 +410,11 @@ capstone/
 │   │   ├── context-summary.md   # Handover to the architect
 │   │   ├── approval-map.md      # Where humans approve, and what they see
 │   │   ├── decision-log.md
-│   │   ├── user-stories/     # US-001 to US-015
+│   │   ├── user-stories/     # US-001 to US-016
 │   │   ├── mock-data/        # Mock sources, fund profile, answer key
 │   │   └── prototypes/
 │   ├── 2.build/              # Build artifacts: setup, scaffold plan, UX note, backend notes
-│   └── 3.deliver/            # Deliver artifacts: deploy.md, performance-playbook.md
+│   └── 3.deliver/            # Deliver artifacts: deploy.md, user-guide.md, performance-playbook.md
 │
 ├── backend/                  # The one FastAPI app: services, runtime, pages, stand-in agents, evaluation graders
 ├── config/                   # The fund profile, the regulation (sources, holidays), the demo row
@@ -436,32 +437,30 @@ Two paths are **git-ignored** and never committed: `reference/` (private source 
 
 ## Next steps for contributors
 
-### What happens next
+### Where the project stands
 
 1. ✅ **Define is done.** The operator approved the handover on 2026-11-09, and the SAD, the
    interaction design (`ux.md`) and the style note followed.
 2. ✅ **The stand-in app is built.** Project setup and CI, the service layer and gates, the stand-in
    agents and the two stages they feed, the date code, the planted demo row, the failure demo, the
-   seven pages and the calendar views. **The first end-to-end green path passes** (start, three
-   steps, publish, the General Partner's view, the audit log), with no model call.
-3. ✅ **The AI models are picked and the real agents are built.** CrewAI is installed and the three
-   agents sit behind the same functions, with one retry after a timeout or a server error and a
-   trace line for every request. Their tests use a fake model service, and `AGENTS_MODE` stays
-   `stand_in` in `.env`.
-4. **Now: the spike, then the evaluation cycle.** The operator has made real calls, including three
-   real reviews through the web app (23 and 24 Nov); the third published a 22-entry calendar (see the
-   [spike report](project-context/2.build/spike-report.md), section 12). The verifier bake-off and the
-   "five runs each" are dropped (DL-55), so the stage limits stay at their starting values. The
-   evaluation runner is built (graders, run starter with scripted gates, trace export, void rule, the
-   `I-1` and injection cases). Still to come: the rehearsal run (DL-62) and one evaluation cycle. After
-   the spike the operator decides whether a call that drifts from the pinned reasoning setting counts
-   as a failure.
-5. **Alongside:** refresh the visual snapshots (the operator approves them), then retry, the light
-   visual pass if time allows, and the final acceptance, security and run-instruction pass.
-6. **Settle the open operator questions:** four-eyes review timing, programme submission
+   seven pages and the calendar views. The end-to-end green path passes (start, three steps,
+   publish, the General Partner's view, the audit log), with no model call.
+3. ✅ **The real agents are built and have run.** CrewAI is installed and the three agents sit behind
+   the same functions, with one retry after a timeout or a server error and a trace line for every
+   request. The rehearsal run (DL-62) and the baseline evaluation cycle were made with real models,
+   plus one tuning run (DL-65). `AGENTS_MODE` stays `stand_in` by default.
+4. ✅ **The results are recorded, with their limits.** EC-001, EC-002 and EC-004 missed the 3-of-3 rule
+   and are kept as known limits ([`qa.md`](project-context/2.build/qa.md),
+   [`evals.md`](project-context/2.build/evals.md)). Retry and the light visual pass were dropped as
+   accepted gaps.
+5. ✅ **Deliver is done.** A stand-in-only hosted copy is live, the security assessment is written, and
+   the user guide and the performance playbook are in `project-context/3.deliver/`.
+6. **Possible next release (not started):** exploring retrieval over real public regulatory documents.
+   It is a change of scope, so it needs a recorded decision before any work begins.
+7. **Open questions** from the Define phase (four-eyes review timing, programme submission
    requirements, the origin of the reused prototype front end, and a manual-effort estimate for the
-   demo obligations. See *Open Questions* in the [PRD](project-context/1.define/prd.md#open-questions).
-7. **Deliver**, following [`AGENTS.md`](AGENTS.md) and [`CHECKLIST.md`](CHECKLIST.md).
+   demo obligations) are listed under *Open Questions* in the
+   [PRD](project-context/1.define/prd.md#open-questions).
 
 ### How to contribute
 
